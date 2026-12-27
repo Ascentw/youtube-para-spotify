@@ -1,49 +1,53 @@
-# YouTube para Spotify
+# YouTube → Spotify
 
-Cria uma playlist no teu Spotify a partir de:
+**Smuggling playlists across the border.**
 
-- uma playlist do **YouTube** ou do **YouTube Music**, pública ou não listada
-- um **arquivo de texto**, com uma música por linha
+Creates a playlist on your Spotify from:
 
-Ele procura cada música, mostra o que achou e só cria a playlist depois do teu "s". O que não tiver um par confiável vai para `nao-encontradas.txt`, em vez de entrar a música errada.
+- a **YouTube** or **YouTube Music** playlist, public or unlisted
+- a **text file**, with one song per line
 
-## Antes da primeira vez
+It looks up each song, shows what it found and only creates the playlist after you say yes. Anything without a reliable match goes to `nao-encontradas.txt` (not found) instead of the wrong song slipping in.
 
-Precisa de Python 3.11 ou mais novo e de uma conta **Premium** no Spotify, que é exigência do Spotify para usar a API.
+> The program talks in Portuguese. When it asks `[s/N]`, type `s` for yes.
 
-1. Entre em [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard), aceite os termos, se aparecerem, e clique em **Create app**.
-2. Dê um nome e uma descrição. Em **Redirect URI**, coloque `http://127.0.0.1:8888/callback`, clique em **Add** e salve.
-3. Copie o **Client ID**. A chave secreta (*client secret*) não é usada, então não cole ela em lugar nenhum.
-4. Baixe este projeto e instale o que ele usa:
+## Before the first run
+
+You need Python 3.11 or newer and a **Premium** Spotify account, which Spotify requires for using its API.
+
+1. Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard), accept the terms if they show up, and click **Create app**.
+2. Give it a name and a description. Under **Redirect URI**, enter `http://127.0.0.1:8888/callback`, click **Add** and save.
+3. Copy the **Client ID**. The *client secret* is not used, so do not paste it anywhere.
+4. Download this project and install what it uses:
 
 ```
 pip install -r requirements.txt
 ```
 
-## Usar
+## Usage
 
 ```
-python playlist.py "https://music.youtube.com/playlist?list=..." --nome "Minha playlist"
-python playlist.py musicas-exemplo.txt --nome "Teste"
+python playlist.py "https://music.youtube.com/playlist?list=..." --nome "My playlist"
+python playlist.py musicas-exemplo.txt --nome "Test"
 ```
 
-Na primeira vez ele pede o Client ID e abre o navegador para o login. Depois lembra dos dois.
+The first time, it asks for the Client ID and opens the browser so you can sign in. After that, it remembers both.
 
-| Opção | O que faz |
+| Option | What it does |
 |---|---|
-| `--nome "..."` | nome da playlist nova |
-| `--publica` | mostra a playlist no teu perfil. Sem isso, ela fica fora dele |
-| `--sim` | cria sem perguntar antes |
+| `--nome "..."` | name of the new playlist |
+| `--publica` | shows the playlist on your profile. Without it, the playlist stays off your profile |
+| `--sim` | creates it without asking first |
 
-## Bom saber
+## Good to know
 
-- Vídeo de fã, com o título bagunçado, é o que mais fica de fora. Playlist do YouTube Music costuma casar melhor.
-- Remix, ao vivo e acústico não são trocados pela versão original. Se o Spotify não tiver aquela versão, ela vai para a lista das não encontradas.
-- A playlist nasce fora do teu perfil, mas quem tiver o link consegue abrir. O Spotify não deixa um programa criar playlist privada de verdade. Para fechar, abra ela, clique nos três pontos e em **Tornar privada**.
-- O login fica em `.cache` e o Client ID em `client_id.txt`, só no teu computador. O Git ignora os dois.
-- O caminho é só de ida: do YouTube para o Spotify.
-- Playlist muito grande pode esbarrar no limite do Spotify. O programa avisa e para, dizendo o que já foi feito.
+- Fan videos with messy titles are what gets left out most. YouTube Music playlists usually match better.
+- Remixes, live and acoustic versions are not swapped for the original. If Spotify does not have that version, it goes to the not-found list.
+- The playlist starts off your profile, but anyone with the link can open it. Spotify does not let a program create a truly private playlist. To lock it, open the playlist, click the three dots and choose **Make private**.
+- Your sign-in is stored in `.cache` and the Client ID in `client_id.txt`, only on your computer. Git ignores both.
+- It is a one-way trip: from YouTube to Spotify.
+- A very large playlist may hit Spotify's limit. The program tells you and stops, saying what was already done.
 
-Testes, sem internet e sem conta: `python -m unittest testes`
+Tests, with no internet and no account: `python -m unittest testes`
 
-Licença [MIT](LICENSE). Projeto independente, sem ligação com o Spotify ou o YouTube.
+[MIT](LICENSE) license. Independent project, not affiliated with Spotify or YouTube.
