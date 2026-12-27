@@ -1,0 +1,7 @@
+# login e dados teus: nunca vão para o GitHub
+client_id.txt
+.cache
+nao-encontradas.txt
+.env
+.venv/
+__pycache__/
