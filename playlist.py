@@ -127,14 +127,21 @@ def pedir(funcao, *args, **kwargs):
     raise Parou("O Spotify continua pedindo uma pausa. Tenta de novo mais tarde.")
 
 
+def versoes(texto):
+    """Remix, ao vivo, acústico...: versões que não podem ser trocadas pela original."""
+    texto = simples(texto).replace("ao vivo", "live").replace("acustico", "acoustic")
+    return set(re.findall(r"\b(remix|live|acoustic|cover|instrumental|karaoke|sped up|slowed|nightcore)\b", texto))
+
+
 def nota(musica, faixa):
     """O quanto a faixa do Spotify parece a música pedida, de 0 a 1."""
     titulo = re.split(r"\s+-\s+", limpar(faixa["name"]))[0]
     artistas = [a["name"] for a in faixa["artists"]]
-    do_nome = parecido(musica["nome"], titulo)
+    do_nome = max(parecido(musica["nome"], titulo), parecido(musica["nome"], limpar(faixa["name"])))
+    outra_versao = 0.3 if versoes(musica["nome"]) != versoes(faixa["name"]) else 0
     so_nome = do_nome - 0.2  # sem artista confiável, o nome precisa ser quase igual
     if not musica["artista"]:
-        return so_nome
+        return so_nome - outra_versao
 
     def do_artista(texto):
         inteiro = f" {simples(texto)} "
@@ -146,7 +153,7 @@ def nota(musica, faixa):
     total = max(certo, trocado) if musica["certo"] else max(certo, trocado, so_nome)
     if musica["segundos"] and abs(musica["segundos"] - faixa["duration_ms"] / 1000) > 45:
         total -= 0.1
-    return total
+    return total - outra_versao
 
 
 def procurar(sp, musica):

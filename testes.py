@@ -74,6 +74,15 @@ class Escolha(unittest.TestCase):
         self.assertEqual([c.kwargs["q"] for c in sp.search.call_args_list], ["TGE93 Uso", "Uso"])
         self.assertIsNone(self.buscar(pedida("animelab", "Demon Slayer", certo=False), faixa("Demons", "Doja Cat")))
 
+    def test_nao_troca_o_remix_pela_original(self):
+        remix = pedida("Sylvan Esso", "Hey Mami (Big Wild Remix)")
+        original, certa = faixa("Hey Mami", "Sylvan Esso"), faixa("Hey Mami - Big Wild Remix", "Sylvan Esso")
+        self.assertLess(p.nota(remix, original), p.MINIMO)
+        self.assertGreater(p.nota(remix, certa), 0.9)
+        self.assertLess(p.nota(pedida("Sylvan Esso", "Hey Mami"), certa), p.nota(pedida("Sylvan Esso", "Hey Mami"), original))
+        self.assertGreater(p.nota(pedida("Oasis", "Wonderwall (Ao Vivo)"), faixa("Wonderwall - Live", "Oasis")), p.MINIMO)
+        self.assertGreater(p.nota(pedida("Lemaitre", "Closer (UK Version)"), faixa("Closer", "Lemaitre")), p.MINIMO)
+
     def test_recusa_musica_diferente(self):
         self.assertIsNone(self.buscar(pedida("Veigh", "Novo Balanço"), faixa("Evidências", "Chitãozinho & Xororó")))
         self.assertIsNone(self.buscar(pedida("Veigh", "Novo Balanço")))
