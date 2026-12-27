@@ -16,7 +16,7 @@ PASTA = Path(__file__).resolve().parent
 RETORNO = "http://127.0.0.1:8888/callback"
 MINIMO = 0.6  # nota de 0 a 1: abaixo disso a música vai para a lista das não encontradas
 
-ENFEITE = r"official|oficial|v[ií]deo|clipe|[áa]udio|lyrics?|letra|legendado|visuali[sz]er|\bhd\b|\bhq\b|\b4k\b|\bmv\b"
+ENFEITE = r"official|oficial|v[ií]deo|clipe|[áa]udio|lyrics?|letra|legendado|visuali[sz]er|release|\bhd\b|\bhq\b|\b4k\b|\bmv\b"
 
 
 # ---------- textos ----------
@@ -26,6 +26,8 @@ def limpar(titulo):
     titulo = re.sub(rf"[(\[][^)\]]*(?:{ENFEITE})[^)\]]*[)\]]", " ", titulo, flags=re.I)
     titulo = re.sub(r"[(\[]?\b(?:ft|feat|featuring)\b\.?[^)\]]*[)\]]?", " ", titulo, flags=re.I)
     titulo = titulo.split(" | ")[0]
+    titulo = re.sub(r"^\s*\[[^\]]*\]\s*[-–—]?\s*(?=\S)", "", titulo)  # "[DnB] - Artista - Música"
+    titulo = re.sub(r"\s+(?:hq|hd|4k)\s*$", "", titulo, flags=re.I)
     return re.sub(r"\s+", " ", titulo).strip(" -–—")
 
 

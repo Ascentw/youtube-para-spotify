@@ -31,6 +31,8 @@ class Textos(unittest.TestCase):
         for sujo, limpo in [("Miley Cyrus - Flowers (Official Video)", "Miley Cyrus - Flowers"),
                             ("Matuê - Conexões de Máfia feat. Rich The Kid [Clipe Oficial]", "Matuê - Conexões de Máfia"),
                             ("Doja Cat - Demons (Lyrics) | Legendado", "Doja Cat - Demons"),
+                            ("[DnB] - Feint - We Won't Be Alone [Monstercat Release]", "Feint - We Won't Be Alone"),
+                            ("Bus Driver - Imaginary Places HQ", "Bus Driver - Imaginary Places"),
                             ("Hallelujah (Live)", "Hallelujah (Live)"),
                             ("Leftovers", "Leftovers")]:
             self.assertEqual(p.limpar(sujo), limpo)
