@@ -97,7 +97,7 @@ class Spotify(unittest.TestCase):
     def pedidos(self):
         return [(c.args[0], c.args[1].split("/v1/")[1], json.loads(c.kwargs["data"])) for c in self.sessao.request.call_args_list]
 
-    def test_cria_privada_e_envia_de_100_em_100(self):
+    def test_cria_fora_do_perfil_e_envia_de_100_em_100(self):
         nova = {"id": "abc", "external_urls": {"spotify": "https://open.spotify.com/playlist/abc"}}
         sp = self.cliente(resposta(201, nova), resposta(201, {}), resposta(201, {}))
         uris = [f"spotify:track:{i}" for i in range(130)]

@@ -184,7 +184,7 @@ def main():
     p = argparse.ArgumentParser(description="Cria uma playlist no Spotify a partir do YouTube ou de um texto.")
     p.add_argument("origem", help="link da playlist do YouTube ou do YouTube Music, ou um arquivo .txt")
     p.add_argument("--nome", default="Minha playlist", help="nome da playlist nova")
-    p.add_argument("--publica", action="store_true", help="cria como pública (o normal é privada)")
+    p.add_argument("--publica", action="store_true", help="mostra a playlist no teu perfil")
     p.add_argument("--sim", action="store_true", help="cria sem perguntar antes")
     op = p.parse_args()
 
@@ -213,6 +213,9 @@ def main():
     if not op.sim and input(f'\nCriar "{op.nome}" com {len(uris)} músicas? [s/N] ').strip().lower() not in ("s", "sim"):
         sys.exit("Nada foi criado.")
     print("\nPronto:", criar(sp, op.nome, uris, op.publica))
+    if not op.publica:  # o Spotify ignora o pedido de playlist privada feito por programa
+        print("Ela está fora do teu perfil, mas abre para quem tem o link. "
+              "Para fechar: abre a playlist, três pontos, Tornar privada.")
 
 
 if __name__ == "__main__":
